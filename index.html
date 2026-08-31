@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#09000f">
+<title>AMAY • Birthday Surprise</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;min-height:100%;overflow:hidden}
+body{
+  font-family:Georgia,"Times New Roman",serif;
+  background:#050006;color:#fff;
+}
+.page{
+  position:fixed;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:clamp(18px,4vw,50px);overflow:hidden;
+}
+#home{
+  background:
+    radial-gradient(circle at 50% 35%,rgba(120,45,150,.16),transparent 38%),
+    linear-gradient(145deg,#020203,#0b0012 55%,#030004);
+}
+.intro{
+  font-size:clamp(2rem,7vw,5rem);font-weight:700;letter-spacing:.05em;
+  text-shadow:0 0 18px rgba(255,255,255,.25),0 0 45px #9c4dcc;
+  animation:fadeUp 1.3s ease both;
+}
+.video-wrap{
+  width:min(760px,92vw);margin:clamp(18px,4vh,38px) 0;
+  position:relative;animation:fadeUp 1.3s .15s ease both;
+}
+video{
+  display:block;width:100%;max-height:55vh;object-fit:contain;
+  background:transparent;border:0;
+  filter:drop-shadow(0 0 22px rgba(180,80,255,.35));
+  mix-blend-mode:screen;
+}
+.hint{
+  font-family:Arial,sans-serif;font-size:clamp(.75rem,2vw,.95rem);
+  color:#cbbbd1;letter-spacing:.15em;text-transform:uppercase;
+  margin-bottom:16px;animation:fadeUp 1.3s .3s ease both;
+}
+.magic-btn{
+  position:relative;border:1px solid rgba(255,190,255,.7);
+  padding:15px 32px;border-radius:999px;color:#fff;
+  background:linear-gradient(90deg,rgba(104,24,139,.8),rgba(194,48,145,.8));
+  box-shadow:0 0 16px rgba(210,75,255,.45),inset 0 0 20px rgba(255,255,255,.08);
+  font:700 clamp(.9rem,2.5vw,1.1rem) Arial,sans-serif;
+  letter-spacing:.08em;cursor:pointer;overflow:hidden;
+  transition:.3s;animation:fadeUp 1.3s .45s ease both;
+}
+.magic-btn:before{
+  content:"";position:absolute;inset:-40%;
+  background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.45),transparent 60%);
+  transform:translateX(-70%) rotate(8deg);transition:.6s;
+}
+.magic-btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 0 30px rgba(232,91,255,.7)}
+.magic-btn:hover:before{transform:translateX(70%) rotate(8deg)}
+.magic-btn span{position:relative;z-index:1}
+
+#birthday{
+  display:none;background:#09000f;
+  isolation:isolate;
+}
+.mist,.mist2,.burst{
+  position:absolute;inset:-30%;pointer-events:none;
+}
+.mist{
+  background:
+    radial-gradient(ellipse at 25% 60%,rgba(205,55,205,.32),transparent 32%),
+    radial-gradient(ellipse at 75% 35%,rgba(105,35,210,.3),transparent 34%),
+    radial-gradient(ellipse at 50% 80%,rgba(255,80,180,.22),transparent 30%);
+  filter:blur(45px);animation:mistMove 9s ease-in-out infinite alternate;
+}
+.mist2{
+  background:radial-gradient(circle at 50% 45%,rgba(245,150,255,.13),transparent 28%);
+  filter:blur(18px);animation:pulse 4s ease-in-out infinite;
+}
+.burst{
+  background:radial-gradient(circle at 50% 50%,rgba(255,225,255,.95) 0 1%,rgba(226,119,255,.45) 3%,transparent 16%);
+  transform:scale(.1);opacity:0;animation:burst 2s .25s ease-out forwards;
+}
+#particles{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.content{position:relative;z-index:4;padding:20px}
+.small{font:600 clamp(.7rem,2vw,.95rem) Arial,sans-serif;letter-spacing:.35em;text-transform:uppercase;color:#e7c9ef}
+.title{
+  margin:18px 0 12px;
+  font-size:clamp(2.4rem,9vw,7rem);line-height:.98;
+  background:linear-gradient(90deg,#fff,#ffc9fa,#d99cff,#fff);
+  background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 28px rgba(224,105,255,.5);
+  animation:shine 4s linear infinite,glow 2.4s ease-in-out infinite alternate;
+}
+.name{
+  font-size:clamp(1.15rem,3vw,2rem);color:#f8dffb;
+  text-shadow:0 0 15px #c95fff;letter-spacing:.1em;
+}
+.confetti,.balloon{position:absolute;z-index:3;pointer-events:none}
+.confetti{
+  top:-20px;width:8px;height:15px;animation:fall linear infinite;
+}
+.balloon{
+  width:clamp(42px,7vw,72px);height:clamp(54px,9vw,92px);
+  border-radius:50% 50% 45% 45%;bottom:-120px;
+  box-shadow:inset -10px -10px 20px rgba(0,0,0,.2),0 0 20px rgba(255,170,255,.25);
+  animation:floatUp 10s ease-in infinite;
+}
+.balloon:after{
+  content:"";position:absolute;width:1px;height:80px;background:rgba(255,255,255,.5);
+  left:50%;top:100%;
+}
+.balloon:nth-of-type(1){left:5%;animation-delay:0s}
+.balloon:nth-of-type(2){left:18%;animation-delay:2s}
+.balloon:nth-of-type(3){right:18%;animation-delay:1s}
+.balloon:nth-of-type(4){right:5%;animation-delay:3s}
+.back{
+  margin-top:28px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);
+  color:#fff;border-radius:999px;padding:10px 20px;cursor:pointer;font:14px Arial,sans-serif;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+@keyframes mistMove{to{transform:translate(5%, -3%) scale(1.08)}}
+@keyframes pulse{50%{opacity:.65;transform:scale(1.12)}}
+@keyframes burst{0%{opacity:1;transform:scale(.1)}60%{opacity:.7}100%{opacity:0;transform:scale(8)}}
+@keyframes shine{to{background-position:250% center}}
+@keyframes glow{to{text-shadow:0 0 45px rgba(244,125,255,.9)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@keyframes floatUp{0%{transform:translateY(0) rotate(-5deg);opacity:0}12%{opacity:1}100%{transform:translateY(-125vh) rotate(8deg);opacity:.8}}
+@media(max-width:600px){
+  .video-wrap{width:94vw}
+  video{max-height:48vh}
+  .magic-btn{padding:14px 25px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+</style>
+</head>
+<body>
+
+<section id="home" class="page">
+  <div class="intro">HELLO, I AM AMAY</div>
+
+  <div class="video-wrap">
+    <video autoplay muted loop playsinline preload="auto">
+      <source src="hello.mp4" type="video/mp4">
+      Your browser does not support video.
+    </video>
+  </div>
+
+  <div class="hint">A little magical surprise is waiting...</div>
+  <button class="magic-btn" id="openBtn"><span>✨ CLICK HERE ✨</span></button>
+</section>
+
+<section id="birthday" class="page">
+  <div class="mist"></div><div class="mist2"></div><div class="burst"></div>
+  <canvas id="particles"></canvas>
+
+  <div class="balloon" style="background:linear-gradient(135deg,#ff8fe8,#9b43d5)"></div>
+  <div class="balloon" style="background:linear-gradient(135deg,#ffd0f7,#a75cff)"></div>
+  <div class="balloon" style="background:linear-gradient(135deg,#ff9acb,#7134c9)"></div>
+  <div class="balloon" style="background:linear-gradient(135deg,#dba1ff,#ef5bb7)"></div>
+
+  <div class="content">
+    <div class="small">A magical wish just for you</div>
+    <h1 class="title">🎂 HAPPY BIRTHDAY<br>SMITANJALI 🎂</h1>
+    <div class="name">✨ May your day sparkle with magic & joy ✨</div>
+    <button class="back" id="backBtn">↩ Back</button>
+  </div>
+</section>
+
+<script>
+const home=document.getElementById('home');
+const birthday=document.getElementById('birthday');
+const openBtn=document.getElementById('openBtn');
+const backBtn=document.getElementById('backBtn');
+
+openBtn.onclick=()=>{
+  home.style.display='none';
+  birthday.style.display='flex';
+  location.hash='birthday';
+  startMagic();
+};
+backBtn.onclick=()=>{
+  birthday.style.display='none';
+  home.style.display='flex';
+  history.replaceState(null,'',location.pathname+location.search);
+};
+
+if(location.hash==='#birthday'){
+  home.style.display='none'; birthday.style.display='flex';
+  setTimeout(startMagic,50);
+}
+
+let started=false;
+function startMagic(){
+  if(started)return; started=true;
+  const canvas=document.getElementById('particles'),ctx=canvas.getContext('2d');
+  let particles=[], confetti=[];
+  function resize(){canvas.width=innerWidth;canvas.height=innerHeight}
+  resize(); addEventListener('resize',resize);
+
+  for(let i=0;i<150;i++) particles.push({
+    x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+    r:Math.random()*2.3+.4, a:Math.random(), s:Math.random()*.7+.15,
+    tw:Math.random()*Math.PI*2
+  });
+  for(let i=0;i<100;i++) confetti.push({
+    x:Math.random()*100,y:-Math.random()*100,
+    size:Math.random()*7+4,d:Math.random()*8+4,
+    rot:Math.random()*360,delay:Math.random()*7
+  });
+  confetti.forEach((c,i)=>{
+    const e=document.createElement('div');e.className='confetti';
+    e.style.left=c.x+'%';e.style.width=c.size+'px';e.style.height=(c.size*1.7)+'px';
+    e.style.transform='rotate('+c.rot+'deg)';
+    e.style.animationDuration=c.d+'s';e.style.animationDelay=c.delay+'s';
+    e.style.opacity=.75;document.getElementById('birthday').appendChild(e);
+  });
+  function draw(t){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{
+      p.tw+=.035;p.y-=p.s;
+      if(p.y<0){p.y=canvas.height;p.x=Math.random()*canvas.width}
+      const alpha=.25+.55*(.5+.5*Math.sin(p.tw));
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle='rgba(255,220,255,'+alpha+')';ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+</script>
+</body>
+</html>
